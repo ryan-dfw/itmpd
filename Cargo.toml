@@ -1,0 +1,25 @@
+[package]
+name = "itmpd"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "An album-oriented MPD client for the terminal"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow = "1.0.105"
+crossterm = "0.29.0"
+id3 = "1.17"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+libc = "0.2.191"
+ratatui = "0.30.2"
+ratatui-image = { version = "11.1.0", default-features = false, features = ["crossterm"] }
+unicode-width = "0.2"
+
+# Decoding and scaling covers is about 30 times slower unoptimized.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
